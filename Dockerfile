@@ -4,9 +4,9 @@
 ##################################################
 FROM alpine:latest AS builder
 
-ARG	AWS_LC_TAG=v5.15.0 \
+ARG	AWS_LC_TAG=v5.16.0 \
 	LIBRESSL_TAG=v4.4.1 \
-	OPENSSL_TAG=openssl-4.1.0 \
+	OPENSSL_TAG=openssl-4.1.1 \
 	MODULE_NGINX_DEVEL_KIT=v0.3.4 \
 	MODULE_NGINX_ECHO=v0.66 \
 	MODULE_NGINX_GEOIP2=3.4 \
