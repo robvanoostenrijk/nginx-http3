@@ -66,3 +66,16 @@
  
          BIO_get_mem_ptr(bio, &mem);
  
+--- a/external/njs_openssl.h
++++ b/external/njs_openssl.h
+@@ -39,7 +39,9 @@
+ #endif
+ 
+ 
+-#if defined(EVP_PKEY_ED25519) && defined(EVP_PKEY_X25519)
++/* wolfSSL lacks EVP_PKEY_get_raw_{public,private}_key() */
++#if defined(EVP_PKEY_ED25519) && defined(EVP_PKEY_X25519)                     \
++    && !defined(WOLFSSL_NGINX)
+ #define NJS_OPENSSL_HAS_25519  1
+ #else
+ #define NJS_OPENSSL_HAS_25519  0
